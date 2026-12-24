@@ -82,7 +82,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate deterministic dataset split JSONs.")
     parser.add_argument("--dataset", type=str, choices=("cifar100", "imagenet30", "imagenet100", "all"), required=True)
     parser.add_argument("--cifar-root", type=str, default="/tmp/data/cifar100")
-    parser.add_argument("--imagenet-root", type=str, default="/kaggle/input/imagenet100")
+    parser.add_argument("--imagenet-root", type=str, default="/kaggle/input/datasets/ambityga/imagenet100")
     parser.add_argument("--out-dir", type=str, default="configs/splits")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()

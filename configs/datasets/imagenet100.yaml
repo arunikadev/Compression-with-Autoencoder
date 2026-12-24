@@ -1,6 +1,6 @@
 dataset_name: imagenet100
 num_classes: 100
-data_root: /kaggle/input/imagenet100
+data_root: /kaggle/input/datasets/ambityga/imagenet100
 split_file: configs/splits/imagenet100_split.json
 image_size: 224
 cifar_mode: false

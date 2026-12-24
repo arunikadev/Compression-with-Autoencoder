@@ -1,6 +1,6 @@
 dataset_name: imagenet30
 num_classes: 30
-data_root: /kaggle/input/imagenet100
+data_root: /kaggle/input/datasets/ambityga/imagenet100
 split_file: configs/splits/imagenet30_split.json
 classes_file: configs/splits/imagenet30_classes.json
 image_size: 224
