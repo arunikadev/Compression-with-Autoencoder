@@ -1,0 +1,28 @@
+stage: stage_a_pilot
+description: Fair comparison of SAE targets, baselines, and selection criteria at K=10%
+k_frac: 0.10
+beta_grid: [0.1, 0.5, 1.0, 2.0]
+methods:
+  baselines:
+    - ce_only
+    - logit_kd
+    - feature_map_norm
+  alternatives:
+    - pca_huber
+    - random_proj_huber
+  confounder_control:
+    - sae_huber_only
+  sae_selection:
+    - sae_random_freq
+    - sae_freq
+    - sae_I
+    - sae_G
+    - sae_IxG
+    - sae_Icls_xG
+screening_seeds: [0, 1, 2]
+final_seeds: [0, 1, 2, 3, 4]
+loss_defaults:
+  w_max: 20.0
+  tau: 4.0
+  huber_delta: 1.0
+  lambda_mag: 1.0

@@ -1,0 +1,16 @@
+stage: stage_c_robustness
+description: Stability across SAE seeds, transformer blocks, student capacity, and ImageNet-C
+methods:
+  - sae_IxG
+  - sae_random_freq
+  - feature_map_norm
+  - logit_kd
+ablations:
+  sae_seeds: [0, 1]
+  block_indices: [5, 8, 10] # 0-indexed for blocks 6, 9, 11
+  student_archs:
+    - deit_tiny_patch16_224
+    - deit_small_patch16_224
+  low_data_fracs: [1.0, 0.25]
+eval_imagenetc: true
+final_seeds: [0, 1, 2, 3, 4]

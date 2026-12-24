@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.pt
+*.pth
+*.ckpt
+*.npz
+runs/
+wandb/
+tmp/
+data/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Keep deterministic split JSONs tracked
+!configs/splits/*.json

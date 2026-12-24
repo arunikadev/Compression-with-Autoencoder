@@ -1,0 +1,35 @@
+dataset_name: imagenet30
+num_classes: 30
+data_root: /kaggle/input/imagenet100
+split_file: configs/splits/imagenet30_split.json
+classes_file: configs/splits/imagenet30_classes.json
+image_size: 224
+cifar_mode: false
+
+teacher_arch: vit_base_patch16_224.augreg_in1k
+student_arch: deit_tiny_patch16_224
+block_idx: 8
+
+batch_size: 128
+epochs: 100
+teacher_epochs: 15
+lr: 5.0e-4
+teacher_lr: 1.0e-4
+weight_decay: 0.05
+warmup_epochs: 5
+use_randaugment: true
+use_mixup_cutmix: false
+mixup_alpha: 0.8
+cutmix_alpha: 1.0
+num_workers: 2
+
+sae:
+  d_in: 768
+  d_latent: 6144
+  k: 32
+  k_aux: 512
+  aux_alpha: 0.03125
+  epochs: 10
+  sae_batch_size: 4096
+  buffer_tokens: 524288
+  lr: 3.0e-4

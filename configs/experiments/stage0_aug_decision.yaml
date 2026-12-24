@@ -1,0 +1,10 @@
+stage: stage0_aug_decision
+description: Lock Mixup/CutMix decision and (alpha*, T*) on Logit KD baseline
+method: logit_kd
+grid:
+  alpha: [0.5, 1.0]
+  T: [1.0, 4.0]
+  use_mixup_cutmix: [false, true]
+seeds: [0]
+selection_metric: val_top1
+mixup_tolerance_points: 1.5
