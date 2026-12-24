@@ -5,10 +5,10 @@ __pycache__/
 *.pth
 *.ckpt
 *.npz
-runs/
-wandb/
-tmp/
-data/
+/runs/
+/wandb/
+/tmp/
+/data/
 .ipynb_checkpoints/
 .pytest_cache/
 .DS_Store
