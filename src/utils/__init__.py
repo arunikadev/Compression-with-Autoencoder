@@ -1,6 +1,6 @@
 from .checkpoint import WallClockGuard, load_checkpoint, save_checkpoint
 from .seed import capture_rng_state, get_worker_init_fn, restore_rng_state, seed_everything
-from .wandb_logger import ExperimentLogger
+from .comet_logger import ExperimentLogger
 
 __all__ = [
     "ExperimentLogger",

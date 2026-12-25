@@ -29,7 +29,7 @@ from src.models.projectors import (
 from src.models.sae import TopKSAE
 from src.utils.checkpoint import WallClockGuard, load_checkpoint, save_checkpoint
 from src.utils.seed import capture_rng_state, restore_rng_state, seed_everything
-from src.utils.wandb_logger import ExperimentLogger
+from src.utils.comet_logger import ExperimentLogger
 
 METHOD_TO_SELECTION_KEY = {
     "sae_random_freq": "freq_matched_random",
@@ -174,7 +174,7 @@ def train_student(
     basis_ckpt: Optional[str] = None,
     resume_path: Optional[str] = None,
     max_wall_hours: float = 11.2,
-    use_wandb: bool = True,
+    use_comet: bool = True,
     # Optional in-memory overrides for CPU smoke tests
     loaders_override: Optional[Tuple[DataLoader, DataLoader, Optional[DataLoader]]] = None,
     teacher_override: Optional[nn.Module] = None,
@@ -422,7 +422,7 @@ def train_student(
         run_dir=out_dir,
         run_id=run_id,
         config=run_cfg,
-        use_wandb=use_wandb,
+        use_comet=use_comet,
         is_main_process=is_main,
         tags=[cfg["dataset_name"], method, projector_type],
     )
@@ -632,7 +632,7 @@ def main() -> None:
     parser.add_argument("--basis-ckpt", type=str, default=None)
     parser.add_argument("--resume", type=str, default=None)
     parser.add_argument("--max-wall-hours", type=float, default=11.2)
-    parser.add_argument("--no-wandb", action="store_true")
+    parser.add_argument("--no-comet", "--no-wandb", dest="no_comet", action="store_true")
     args = parser.parse_args()
 
     with open(args.config, "r", encoding="utf-8") as f:
@@ -662,7 +662,7 @@ def main() -> None:
         basis_ckpt=args.basis_ckpt,
         resume_path=args.resume,
         max_wall_hours=args.max_wall_hours,
-        use_wandb=not args.no_wandb,
+        use_comet=not args.no_comet,
     )
 
 

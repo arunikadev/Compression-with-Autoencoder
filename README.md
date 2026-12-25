@@ -1,6 +1,6 @@
 # Distillation Selektif Berbasis Fitur Sparse Autoencoder (Vision)
 
-Kode modular untuk mengeksekusi metodologi pada `metodologi_distillation_selektif_sae_v2.md` dan `implementation_plan_kaggle.md`, dirancang khusus untuk training **Kaggle Dual T4 (`T4 x2`)** dengan logging terpusat di **Weights & Biases (W&B)** serta verifikasi cepat di CPU lokal.
+Kode modular untuk mengeksekusi metodologi pada `metodologi_distillation_selektif_sae_v2.md` dan `implementation_plan_kaggle.md`, dirancang khusus untuk training **Kaggle Dual T4 (`T4 x2`)** dengan logging terpusat di **Comet ML** serta verifikasi cepat di CPU lokal.
 
 ## Struktur Utama
 - `configs/datasets/` & `configs/experiments/`: Konfigurasi dataset (`cifar100`, `imagenet30`, `imagenet100`) dan grid eksperimen Tahap 0/A/B/C.
@@ -19,7 +19,7 @@ python scripts/smoke_test_cpu.py
 ```
 
 ## Alur Eksekusi di Kaggle (`T4 x2`)
-1. Push repositori ini ke GitHub dan atur Kaggle Secret `WANDB_API_KEY`.
+1. Push repositori ini ke GitHub dan atur Kaggle Secret `COMET_API_KEY` (opsional: `COMET_WORKSPACE`).
 2. Attach dataset Kaggle `ambityga/imagenet100` (read-only di `/kaggle/input/imagenet100`) dan aktifkan **GPU T4 x2** + **Internet ON**.
 3. Jalankan notebook secara berurutan lewat **Save & Run All**:
    - `notebooks/00_setup_bench_teacher.ipynb` — inspeksi dataset, buat split JSON, benchmark 1 epoch, fine-tune teacher, dan kunci protokol `Mixup/CutMix` + $(\alpha^*, T^*)$.

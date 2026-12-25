@@ -13,7 +13,7 @@ from src.losses.kd import compute_ce_loss
 from src.models.backbones import create_teacher
 from src.utils.checkpoint import WallClockGuard, load_checkpoint, save_checkpoint
 from src.utils.seed import capture_rng_state, restore_rng_state, seed_everything
-from src.utils.wandb_logger import ExperimentLogger
+from src.utils.comet_logger import ExperimentLogger
 
 
 @torch.no_grad()
@@ -46,7 +46,7 @@ def train_teacher(
     lr: Optional[float] = None,
     resume_path: Optional[str] = None,
     max_wall_hours: float = 11.2,
-    use_wandb: bool = True,
+    use_comet: bool = True,
     device: Optional[str] = None,
 ) -> Dict[str, float]:
     """Fine-tune pretrained ViT-B/16 teacher on train split, select best on val, then freeze."""
@@ -83,7 +83,7 @@ def train_teacher(
         restore_rng_state(ckpt.get("rng_state", {}))
 
     run_id = f"{cfg['dataset_name']}_teacher_s{seed}"
-    logger = ExperimentLogger(run_dir=out_dir, run_id=run_id, config=cfg, use_wandb=use_wandb)
+    logger = ExperimentLogger(run_dir=out_dir, run_id=run_id, config=cfg, use_comet=use_comet)
     guard = WallClockGuard(max_hours=max_wall_hours)
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
@@ -178,7 +178,7 @@ def main() -> None:
     parser.add_argument("--lr", type=float, default=None)
     parser.add_argument("--resume", type=str, default=None)
     parser.add_argument("--max-wall-hours", type=float, default=11.2)
-    parser.add_argument("--no-wandb", action="store_true")
+    parser.add_argument("--no-comet", "--no-wandb", dest="no_comet", action="store_true")
     args = parser.parse_args()
 
     with open(args.config, "r", encoding="utf-8") as f:
@@ -192,7 +192,7 @@ def main() -> None:
         lr=args.lr,
         resume_path=args.resume,
         max_wall_hours=args.max_wall_hours,
-        use_wandb=not args.no_wandb,
+        use_comet=not args.no_comet,
     )
 
 

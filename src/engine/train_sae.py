@@ -15,7 +15,7 @@ from src.models.hooks import PatchResidualHook
 from src.models.sae import TopKSAE
 from src.utils.checkpoint import WallClockGuard, save_checkpoint
 from src.utils.seed import seed_everything
-from src.utils.wandb_logger import ExperimentLogger
+from src.utils.comet_logger import ExperimentLogger
 
 
 @torch.no_grad()
@@ -154,7 +154,7 @@ def train_sae(
     block_idx: Optional[int] = None,
     epochs: Optional[int] = None,
     max_wall_hours: float = 11.2,
-    use_wandb: bool = True,
+    use_comet: bool = True,
     device: Optional[str] = None,
 ) -> Dict[str, object]:
     """Train TopK SAE on frozen teacher patch activations using a 0-disk streaming shuffle buffer."""
@@ -194,7 +194,7 @@ def train_sae(
 
     optimizer = torch.optim.Adam(sae.parameters(), lr=sae_lr, betas=(0.9, 0.999))
     run_id = f"{cfg['dataset_name']}_sae_b{blk + 1}_k{k_active}_s{seed}"
-    logger = ExperimentLogger(run_dir=out_dir, run_id=run_id, config=cfg, use_wandb=use_wandb)
+    logger = ExperimentLogger(run_dir=out_dir, run_id=run_id, config=cfg, use_comet=use_comet)
     guard = WallClockGuard(max_hours=max_wall_hours)
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
@@ -287,7 +287,7 @@ def main() -> None:
     parser.add_argument("--block-idx", type=int, default=None)
     parser.add_argument("--epochs", type=int, default=None)
     parser.add_argument("--max-wall-hours", type=float, default=11.2)
-    parser.add_argument("--no-wandb", action="store_true")
+    parser.add_argument("--no-comet", "--no-wandb", dest="no_comet", action="store_true")
     args = parser.parse_args()
 
     with open(args.config, "r", encoding="utf-8") as f:
@@ -302,7 +302,7 @@ def main() -> None:
         block_idx=args.block_idx,
         epochs=args.epochs,
         max_wall_hours=args.max_wall_hours,
-        use_wandb=not args.no_wandb,
+        use_comet=not args.no_comet,
     )
 
 
