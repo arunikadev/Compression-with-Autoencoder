@@ -194,7 +194,19 @@ def train_sae(
 
     optimizer = torch.optim.Adam(sae.parameters(), lr=sae_lr, betas=(0.9, 0.999))
     run_id = f"{cfg['dataset_name']}_sae_b{blk + 1}_k{k_active}_s{seed}"
-    logger = ExperimentLogger(run_dir=out_dir, run_id=run_id, config=cfg, use_comet=use_comet)
+    run_cfg = {
+        **cfg,
+        "block_idx": blk,
+        "seed": seed,
+        "sae": {
+            **sae_cfg,
+            "d_in": d_in,
+            "d_latent": d_latent,
+            "k": k_active,
+            "epochs": total_epochs,
+        },
+    }
+    logger = ExperimentLogger(run_dir=out_dir, run_id=run_id, config=run_cfg, use_comet=use_comet)
     guard = WallClockGuard(max_hours=max_wall_hours)
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
