@@ -403,7 +403,11 @@ def train_student(
         restore_rng_state(ckpt.get("rng_state", {}))
 
     k_tag = int(round(k_frac * 100))
-    run_id = f"{cfg['dataset_name']}_{s_arch}_{method}_k{k_tag}_b{beta}_s{seed}"
+    mix_tag = "mix" if mixup_enabled else "nomix"
+    run_id = (
+        f"{cfg['dataset_name']}_{s_arch}_{method}_b{blk + 1}_{projector_type}"
+        f"_a{alpha}_T{temperature}_k{k_tag}_bt{beta}_{mix_tag}_s{seed}"
+    )
     run_cfg = {
         **cfg,
         "method": method,
